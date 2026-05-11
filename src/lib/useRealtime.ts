@@ -44,7 +44,7 @@ export function useMessageRealtime(
           filter: `flight_id=eq.${flightId}`,
         },
         (payload) => {
-          onNew(payload.new as Message)
+          onNew(payload.new as unknown as Message)
         },
       )
       .subscribe()

@@ -1,20 +1,20 @@
 import { useEffect, useRef } from 'react'
-import { Bot, MessagesSquare, AlertCircle, Loader2 } from 'lucide-react'
+import { Bot, MessagesSquare, AlertCircle } from 'lucide-react'
 import { cn, formatRelative, formatTime } from '@/lib/utils'
 import type { Message, MessageCategory } from '@/types'
 
 // ── Category badge colours ───────────────────────────────────────────
 const CAT_STYLE: Partial<Record<MessageCategory, string>> = {
-  ALERT:      'bg-red-50 text-red-600 border-red-200',
+  ALERT: 'bg-red-50 text-red-600 border-red-200',
   ESCALATION: 'bg-amber-50 text-amber-700 border-amber-200',
-  APPROVAL:   'bg-sky-50 text-sky-700 border-sky-200',
-  TASK:       'bg-violet-50 text-violet-700 border-violet-200',
-  INFO:       'bg-slate-50 text-slate-600 border-slate-200',
-  QUERY:      'bg-indigo-50 text-indigo-700 border-indigo-200',
-  SUPPORT:    'bg-green-50 text-green-700 border-green-200',
-  HOTEL:      'bg-teal-50 text-teal-700 border-teal-200',
-  CAB:        'bg-orange-50 text-orange-700 border-orange-200',
-  LEAVE:      'bg-pink-50 text-pink-700 border-pink-200',
+  APPROVAL: 'bg-sky-50 text-sky-700 border-sky-200',
+  TASK: 'bg-violet-50 text-violet-700 border-violet-200',
+  INFO: 'bg-slate-50 text-slate-600 border-slate-200',
+  QUERY: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  SUPPORT: 'bg-green-50 text-green-700 border-green-200',
+  HOTEL: 'bg-teal-50 text-teal-700 border-teal-200',
+  CAB: 'bg-orange-50 text-orange-700 border-orange-200',
+  LEAVE: 'bg-pink-50 text-pink-700 border-pink-200',
 }
 
 function getInitials(name: string) {

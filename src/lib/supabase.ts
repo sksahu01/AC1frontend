@@ -12,8 +12,7 @@
  *   - leave_requests  (id, name, role, flight, type, from_date, to_date, days, reason, priority, status)
  */
 
-// We use a lazy import pattern so the app doesn't crash if the pkg isn't installed yet.
-// Run: npm install @supabase/supabase-js
+import { createClient } from '@supabase/supabase-js'
 
 let _supabase: SupabaseClientLike | null = null
 
@@ -56,13 +55,10 @@ export function getSupabase(): SupabaseClientLike | null {
   }
 
   try {
-    // Dynamic require so bundler won't error if pkg absent
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { createClient } = require('@supabase/supabase-js')
-    _supabase = createClient(url, key) as SupabaseClientLike
+    _supabase = createClient(url, key) as unknown as SupabaseClientLike
     return _supabase
-  } catch {
-    console.warn('[Supabase] @supabase/supabase-js not installed. Using mock data.')
+  } catch (err) {
+    console.warn('[Supabase] Failed to initialize client:', err)
     return null
   }
 }
